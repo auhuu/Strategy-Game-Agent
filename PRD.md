@@ -245,6 +245,12 @@ Platform Agent 负责小红书专属评估。
 
 评分引擎负责汇总三方结果。
 
+评分范围：
+
+- 所有评分维度统一使用 `0-100`。
+- 点击概率等概率字段使用 `0-1`。
+- 最终综合分统一使用 `0-100`。
+
 默认综合分：
 
 ```text
@@ -257,6 +263,7 @@ Creator Score * 0.30
 验收标准：
 
 - 每个版本必须有 Creator/User/Platform 独立分和综合分。
+- 综合分不得低于 `0` 或高于 `100`。
 - 排名逻辑必须可解释。
 - 平台高风险内容不能仅因点击吸引力高而被推荐为最终版本。
 
@@ -287,7 +294,7 @@ Creator Score * 0.30
 最终结果必须包含：
 
 - 推荐版本
-- 完整小红书内容
+- 完整小红书内容：标题、正文、话题标签、封面建议、策略标签、修改理由、风险提示、发布建议
 - 备选版本排序
 - 三 Agent 评分
 - 综合分
@@ -365,7 +372,8 @@ risk_rules:
 ### 11.1 稳定性
 
 - Agent 输出必须通过结构化 Schema 校验。
-- LLM 调用失败时需要重试。
+- LLM 调用失败时需要重试、超时控制和清晰错误提示。
+- 真实 LLM 输出需要经过标准化和 Schema 校验，兼容字段别名、过滤多余字段并补齐可安全默认的必填字段。
 - 深度模式应异步执行，避免长时间阻塞。
 
 ### 11.2 可扩展性
@@ -393,18 +401,19 @@ risk_rules:
 ```text
 Next.js + TypeScript + Tailwind CSS + shadcn/ui
 FastAPI + Python + Pydantic
-LangGraph + OpenAI API
-PostgreSQL + Redis/RQ
+LangGraph + 统一 LLM Provider（OpenAI / OpenRouter / Groq / Gemini / DeepSeek / Ollama）
+SQLite（开发期）+ PostgreSQL（部署目标）
+Redis/RQ（后续异步队列）
 Docker Compose
 ```
 
 关键实现原则：
 
-- 前端负责 Chat 输入、结果展示、历史记录和平台模板管理。
+- 前端 MVP 负责 Chat 输入、任务结果展示和历史记录；平台模板管理后置。
 - FastAPI 提供任务创建、结果查询和模板管理接口。
 - LangGraph 负责编排 Task Parser、Creator、User、Platform、Scoring 和 Optimizer。
-- PostgreSQL 保存结构化任务与评分数据。
-- Redis/RQ 支持深度模式异步执行。
+- 开发期允许 SQLite 快速跑通，本地/生产部署目标使用 PostgreSQL。
+- Redis/RQ 后续支持深度模式异步执行，MVP 先预留异步任务状态。
 
 ## 13. 版本规划
 
@@ -446,7 +455,7 @@ Docker Compose
 | --- | --- | --- |
 | 用户模拟不准 | 推荐结果偏离真实市场 | 支持多画像、输出置信度、后续用真实数据校准 |
 | 平台规则不可知 | 平台评估不完全准确 | 明确为模拟评估，使用可配置平台模板持续迭代 |
-| LLM 输出不稳定 | 评分或内容结构异常 | 使用 Pydantic Schema、重试和格式校验 |
+| LLM 输出不稳定 | 评分或内容结构异常 | 使用标准化层、Pydantic Schema、字段别名兼容、重试和格式校验 |
 | 多轮成本较高 | 深度模式响应慢 | 默认单轮，深度模式异步执行 |
 | 内容过度优化 | 失去真实感或平台风险升高 | 强化风险规则和人工复核提示 |
 

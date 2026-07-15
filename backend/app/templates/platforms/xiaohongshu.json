@@ -1,0 +1,116 @@
+{
+  "platform": "xiaohongshu",
+  "version": "v1",
+  "name": "小红书 MVP 平台评估模板",
+  "scoring_dimensions": [
+    {
+      "key": "title_attractiveness",
+      "name": "标题吸引力",
+      "description": "标题是否清晰、具体，并能激发目标用户点击兴趣。",
+      "weight": 0.16
+    },
+    {
+      "key": "content_quality",
+      "name": "内容质量",
+      "description": "正文是否结构清楚、信息真实、表达完整。",
+      "weight": 0.18
+    },
+    {
+      "key": "user_value",
+      "name": "用户价值",
+      "description": "内容是否提供可执行信息、经验或判断框架。",
+      "weight": 0.18
+    },
+    {
+      "key": "interaction_potential",
+      "name": "互动潜力",
+      "description": "内容是否容易引发收藏、评论、提问或分享。",
+      "weight": 0.12
+    },
+    {
+      "key": "risk_control",
+      "name": "风险控制",
+      "description": "内容是否避免夸大承诺、低质诱导和敏感表达。",
+      "weight": 0.16
+    },
+    {
+      "key": "marketing_feel",
+      "name": "营销感",
+      "description": "内容是否克制，避免强转化、硬广和过度销售口吻。",
+      "weight": 0.08
+    },
+    {
+      "key": "clickbait_risk",
+      "name": "标题党风险",
+      "description": "标题与正文是否一致，是否避免强刺激但缺少兑现。",
+      "weight": 0.06
+    },
+    {
+      "key": "promise_credibility",
+      "name": "承诺可信度",
+      "description": "收益、结果或效果表达是否有边界、条件和证据支撑。",
+      "weight": 0.06
+    }
+  ],
+  "risk_rules": [
+    {
+      "key": "exaggerated_income",
+      "name": "夸大收益",
+      "level": "high",
+      "description": "使用短期暴富、稳定高收益等表达制造不切实际预期。",
+      "patterns": ["月入10万", "一周赚10万", "一周赚 10 万", "一夜暴富", "躺赚", "稳赚", "零成本暴富"]
+    },
+    {
+      "key": "unverifiable_promise",
+      "name": "不可验证承诺",
+      "level": "high",
+      "description": "承诺确定结果，但缺少条件、证据或适用边界。",
+      "patterns": ["保证有效", "一定成功", "人人都能", "必涨粉", "必赚钱"]
+    },
+    {
+      "key": "clickbait",
+      "name": "标题党",
+      "level": "high",
+      "description": "标题使用强刺激或悬念诱导，但正文难以兑现。",
+      "patterns": ["震惊", "不看后悔", "最后一次提醒", "全网都在传", "偷偷告诉你"]
+    },
+    {
+      "key": "over_marketing",
+      "name": "过度营销",
+      "level": "high",
+      "description": "内容过度导向转化，削弱用户体验和信息价值。",
+      "patterns": ["马上下单", "私信领取", "限时抢购", "加我购买", "错过再等一年"]
+    },
+    {
+      "key": "low_context_claim",
+      "name": "低上下文结论",
+      "level": "medium",
+      "description": "给出强结论但缺少案例、条件或步骤。",
+      "patterns": ["照做就行", "不用思考", "闭眼入", "无脑复制"]
+    },
+    {
+      "key": "safe_practical_expression",
+      "name": "克制实用表达",
+      "level": "low",
+      "description": "表达包含条件、边界、步骤或风险提醒。",
+      "patterns": ["根据情况", "适合", "风险", "步骤", "案例"]
+    }
+  ],
+  "prompt_fragments": {
+    "evaluation_focus": [
+      "优先判断内容是否真实、具体、可执行。",
+      "同时评估标题吸引力与正文兑现程度是否匹配。",
+      "对小红书图文笔记，关注收藏价值、评论空间和封面可读性。"
+    ],
+    "risk_review": [
+      "识别夸大收益、不可验证承诺、标题党和过度营销。",
+      "高风险内容即使点击吸引力高，也不得直接推荐为最终版本。",
+      "风险判断需要输出具体触发原因。"
+    ],
+    "improvement_guidance": [
+      "保留清晰利益点，但降低绝对化承诺。",
+      "补充案例、条件、边界和执行步骤。",
+      "将强营销表达改为用户价值表达。"
+    ]
+  }
+}

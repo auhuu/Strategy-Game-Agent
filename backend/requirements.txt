@@ -1,0 +1,6 @@
+fastapi==0.115.6
+uvicorn[standard]==0.33.0
+pytest==8.3.4
+httpx==0.28.1
+SQLAlchemy==2.0.36
+alembic==1.13.3
